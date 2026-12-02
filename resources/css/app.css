@@ -658,3 +658,49 @@ textarea.input { min-height: 84px; resize: vertical; }
 
 /* Susun ulang kartu katalog (View Transitions dalam halaman) */
 ::view-transition-group(*) { animation-duration: 380ms; animation-timing-function: var(--ease-keluar); }
+
+/* ==========================================================================
+   Dekorasi: ilustrasi kue melayang di ruang kosong kiri & kanan
+   Hanya di layar lebar (ruang kosong ≥ 120 px), tidak menutupi konten,
+   hanya transform (GPU), dan diam untuk prefers-reduced-motion.
+   ========================================================================== */
+.dekorasi { display: none; }
+@media (min-width: 1360px) and (min-height: 600px) {
+  .dekorasi {
+    --ruang: calc((100vw - var(--lebar) - var(--gutter) * 2) / 2); /* lebar ruang kosong satu sisi */
+    display: block; position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  }
+  .dekorasi__item {
+    position: absolute; top: var(--atas);
+    width: calc(var(--ukuran) * var(--skala, 1)); height: calc(var(--ukuran) * var(--skala, 1));
+    translate: -50% 0; opacity: 0.9;
+  }
+  .dekorasi__item--kiri { left: calc(var(--ruang) * var(--x)); }
+  .dekorasi__item--kanan { right: calc(var(--ruang) * var(--x)); translate: 50% 0; }
+  .dekorasi__item svg {
+    width: 100%; height: 100%; overflow: visible;
+    transform: rotate(var(--r0));
+    animation: pudar 1.2s var(--ease-keluar) both, melayang var(--tempo) ease-in-out var(--jeda) infinite;
+  }
+  /* Konten & header tetap di atas dekorasi */
+  .header, main, .footer, .pengumuman { position: relative; z-index: 1; }
+  .header { position: sticky; z-index: 40; }
+}
+/* Ruang kosong makin lebar → ilustrasi sedikit lebih besar */
+@media (min-width: 1680px) { .dekorasi { --skala: 1.25; } }
+@media (min-width: 1900px) { .dekorasi { --skala: 1.45; } }
+@keyframes melayang {
+  0%, 100% { transform: translateY(0) rotate(var(--r0)); }
+  50% { transform: translateY(-14px) rotate(var(--r1)); }
+}
+/* Efek kedalaman: tiap ilustrasi bergeser sedikit berbeda saat halaman digulir (browser yang mendukung) */
+@supports (animation-timeline: scroll()) {
+  @media (min-width: 1360px) and (prefers-reduced-motion: no-preference) {
+    .dekorasi__item { animation: hanyut linear both; animation-timeline: scroll(root); }
+  }
+}
+@keyframes hanyut { to { transform: translateY(var(--hanyut)); } }
+@media (prefers-reduced-motion: reduce) {
+  .dekorasi__item, .dekorasi__item svg { animation: none !important; }
+}
+@media print { .dekorasi { display: none; } }

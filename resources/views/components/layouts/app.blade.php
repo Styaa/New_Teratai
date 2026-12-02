@@ -51,6 +51,7 @@
 </head>
 <body class="hal-{{ $hal }}">
     <a class="lewati" href="#konten">Langsung ke konten</a>
+    <x-dekorasi />
     <x-pengumuman />
     <x-header />
     <main id="konten" tabindex="-1">

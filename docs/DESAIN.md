@@ -79,6 +79,8 @@ Gerak dipakai untuk menuntun mata dan memberi umpan balik, bukan sebagai hiasan.
 | Akordeon | Membuka dan menutup dengan mulus (browser baru) | CSS `::details-content` |
 | Galeri, menu HP | Foto berganti dengan fade. Tautan menu muncul berurutan | CSS |
 
+| Dekorasi samping | 10 ilustrasi garis kue (nastar, kastengel, cookie, cake, cupcake, donat, chiffon, bolu gulung, kilau) melayang pelan dengan tempo 6–11 s yang berbeda-beda, dan bergeser sedikit mengikuti scroll. **Hanya tampil di layar ≥ 1360 px**, di ruang kosong kiri dan kanan, tanpa menutupi konten. Ukurannya membesar di layar ≥ 1680 px | `components/dekorasi.blade.php`, CSS `.dekorasi` |
+
 Hal yang sengaja tidak dipakai: carousel otomatis, parallax, efek kursor, animasi yang berulang terus, dan animasi "terbang ke keranjang".
 
 ## 5. Yang sengaja TIDAK diambil dari referensi
