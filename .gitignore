@@ -28,3 +28,4 @@ Thumbs.db
 *.sql.gz
 !database/data/export-katalog.sql
 !database/data/user-readonly.sql
+

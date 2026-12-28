@@ -67,6 +67,42 @@ database/data/
   katalog-db.json        katalog cadangan
 ```
 
+## Kirim perubahan ke repo lama (satu perintah)
+
+Dari folder proyek di komputer Anda (Windows):
+
+```powershell
+npm run kirim
+```
+
+Perintah ini menjalankan `scripts/kirim.ps1`, yang:
+
+1. memastikan tidak ada perubahan yang belum di-commit (perubahan otomatis pada `composer.lock` / `package-lock.json` dikembalikan sendiri);
+2. `development`: pull lalu push ke repo Anda (`origin`);
+3. menggabungkan `development` ke `teratai_baru`, lalu push ke repo lama (`lama`);
+4. kembali ke branch `development`.
+
+Server tidak disentuh. Kalau ada yang gagal (file belum di-commit atau conflict saat merge), script berhenti dengan pesan yang jelas, tidak ada yang di-push ke `teratai_baru`, dan branch kembali ke `development`.
+
+### Memperbarui server
+
+Pull dilakukan sendiri di server. Cara lengkap dengan satu perintah (git pull, composer install, cache, reload PHP-FPM, cek HTTP 200):
+
+```bash
+bash /var/www/terataicookies.com/scripts/deploy-server.sh
+```
+
+Atau langkah manualnya:
+
+```bash
+cd /var/www/terataicookies.com
+git pull origin teratai_baru
+composer install --no-dev --optimize-autoloader
+php artisan optimize:clear && php artisan config:cache && php artisan route:cache && php artisan view:cache && php artisan cache:clear
+```
+
+CSS/JS (`public/build`) tidak ada di Git: jalankan `npm run build` di server, atau di komputer lalu unggah folder `public/build` dengan `scp`.
+
 ## Data produk
 
 Di database admin, satu baris `kue` adalah **satu rasa dalam satu kemasan**, dan tabel `kategori` berisi kemasan (Mika, Toples Bulat, dst.).

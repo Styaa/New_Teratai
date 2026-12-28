@@ -5,7 +5,8 @@
     "scripts": {
         "build": "vite build",
         "dev": "vite",
-        "test": "node --test tests/js/*.test.mjs"
+        "test": "node --test tests/js/*.test.mjs",
+        "kirim": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/kirim.ps1"
     },
     "devDependencies": {
         "laravel-vite-plugin": "^2.0.0",
