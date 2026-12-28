@@ -3,7 +3,7 @@
     $semuaAlergen = ['kacang' => 'Kacang', 'susu' => 'Susu', 'telur' => 'Telur', 'gluten' => 'Gluten (terigu)'];
     $judul = $p->kategori === 'kue-kering' ? "Kue {$p->nama} Makassar" : "{$p->nama} Makassar";
     $deskripsiMeta = \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ',
-        "{$p->nama} dari Teratai Cookies Makassar. {$p->ringkas} ".($p->hargaMulai() ? 'Mulai '.rupiah($p->hargaMulai()).'.' : '').' Pesan via WhatsApp, ambil di Pelita atau Hertasning.')), 157, '');
+        "{$p->nama} dari Teratai Cookies Makassar. {$p->ringkas} ".($p->hargaMulai() ? 'Mulai '.rupiah($p->hargaMulai()).'.' : '').' Pesan via WhatsApp, ambil di outlet Teratai Pelita.')), 157, '');
     $outletSingkat = collect(config('teratai.outlet'))->map(fn ($o) => str_replace('Teratai ', '', $o['nama']))->join(' atau ');
     $paragraf = array_values(array_filter(explode("\n", $p->deskripsi)));
 @endphp

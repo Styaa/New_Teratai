@@ -713,3 +713,10 @@ textarea.input { min-height: 84px; resize: vertical; }
   width: min(88%, calc(var(--lebar-asli) * 1.3px)); height: auto; max-height: 88%;
   aspect-ratio: auto !important; object-fit: contain; border-radius: 4px; background: transparent;
 }
+
+/* Satu outlet: peta dan info berdampingan, bukan setengah lebar */
+@media (min-width: 768px) {
+  .grid-outlet:has(> .outlet:only-child) { grid-template-columns: 1fr; }
+  .outlet:only-child:has(.outlet__peta) { grid-template-columns: 1.3fr 1fr; column-gap: 48px; align-items: center; }
+  .outlet:only-child:has(.outlet__peta) .outlet__peta { grid-row: 1 / span 6; margin-bottom: 0; }
+}

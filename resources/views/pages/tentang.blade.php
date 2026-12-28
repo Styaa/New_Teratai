@@ -9,7 +9,7 @@
 <x-layouts.app
     hal="tentang"
     judul="Tentang Teratai Cookies Makassar"
-    deskripsi="Cerita dapur Teratai Cookies di Makassar: kue kering rumahan, proses pembuatan, dan keluarga usaha Mie Ayam Teratai serta Jalangkote Lasinrang."
+    deskripsi="Cerita dapur Teratai Cookies di Makassar: kue kering rumahan, proses pembuatan, dan keluarga usaha Mie Ayam Teratai."
 >
     <x-jejak :jejak="[['nama' => 'Tentang Kami', 'url' => route('tentang')]]" />
     <section class="hero">
@@ -34,7 +34,7 @@
                         <span class="tanda">[tahun berdiri]</span> Tahun berdiri akan ditampilkan setelah dikonfirmasi.
                     @endif
                 </p>
-                <p>Hari ini kami melayani pelanggan dari dua outlet, Pelita dan Hertasning, dan menyiapkan kue untuk Lebaran, Natal, Imlek, serta hantaran kantor sepanjang tahun.</p>
+                <p>Hari ini kami melayani pelanggan dari outlet Teratai Pelita di Makassar, dan menyiapkan kue untuk Lebaran, Natal, Imlek, serta hantaran kantor sepanjang tahun.</p>
             </div>
         </div>
     </section>

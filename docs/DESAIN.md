@@ -48,7 +48,7 @@ Prinsip utamanya: **foto produk jadi bintang, antarmuka mundur ke belakang.** Mi
 - Akordeon: Profil Rasa & Tekstur, Bahan Baku, Catatan Alergen & Daya Simpan.
 - "Kue Lainnya": 3 kartu.
 
-**Keranjang (laci kanan).** Latar belakang halaman hanya diredupkan tipis. Judul kecil kapital. Setiap item: nama, kemasan × jumlah, dan harga di kanan. Pilihan pengambilan berupa daftar radio (Ambil di Pelita / Ambil di Hertasning / Kirim kurir Gojek atau Grab). Di bawah: tanggal, nama, catatan, lalu "Total Perkiraan" dan tombol pil "Kirim Pesanan ke WhatsApp".
+**Keranjang (laci kanan).** Latar belakang halaman hanya diredupkan tipis. Judul kecil kapital. Setiap item: nama, kemasan × jumlah, dan harga di kanan. Pilihan pengambilan berupa daftar radio (Ambil di outlet Pelita / Kirim kurir Gojek atau Grab). Di bawah: tanggal, nama, catatan, lalu "Total Perkiraan" dan tombol pil "Kirim Pesanan ke WhatsApp".
 
 **Hampers.** Foto di kiri, teks di kanan, dan tautan "Lihat pilihan hampers →".
 

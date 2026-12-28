@@ -1,13 +1,13 @@
 <x-layouts.app
     hal="outlet"
-    judul="Outlet Teratai Cookies di Makassar: Pelita & Hertasning"
-    deskripsi="Alamat, jam buka, dan petunjuk arah outlet Teratai Cookies Makassar: Jl. Pelita Raya No. 28 (Balla Parang) dan Jl. Aroeppala No. 6 (Hertasning)."
+    judul="Outlet Teratai Cookies Makassar: Jl. Pelita Raya No. 28"
+    deskripsi="Alamat, jam buka, dan petunjuk arah outlet Teratai Cookies Makassar di Jl. Pelita Raya No. 28, Balla Parang, Rappocini."
     :json-ld="\App\Support\Seo::bisnis()"
 >
     <x-jejak :jejak="[['nama' => 'Outlet', 'url' => route('outlet')]]" />
     <header class="wadah kepala-halaman">
         <h1>Outlet Resmi</h1>
-        <p class="lead">Dua outlet di Kecamatan Rappocini, Makassar. Ambil pesananmu di outlet terdekat, atau datang langsung untuk memilih kue.</p>
+        <p class="lead">Outlet kami di Jl. Pelita Raya, Kecamatan Rappocini, Makassar. Ambil pesananmu di sini, atau datang langsung untuk memilih kue.</p>
     </header>
     <section class="bagian" aria-label="Daftar outlet">
         <div class="wadah grid-outlet">

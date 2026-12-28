@@ -3,7 +3,7 @@
     $keunggulan = [
         ['judul' => 'Buatan rumahan', 'teks' => 'Dibuat di dapur Teratai sendiri, dalam jumlah yang terjaga.'],
         ['judul' => 'Bahan pilihan', 'teks' => 'Mentega, keju, dan selai nanas yang kami pilih sendiri.'],
-        ['judul' => '2 outlet di Makassar', 'teks' => 'Ambil langsung di Pelita atau Hertasning.'],
+        ['judul' => 'Outlet di Makassar', 'teks' => 'Ambil langsung di outlet Teratai Pelita, Jl. Pelita Raya No. 28.'],
     ];
     // [contoh] Ganti dengan testimoni asli yang sudah diizinkan pelanggan. Jangan karang ulasan.
     $testimoni = [
@@ -15,7 +15,7 @@
 <x-layouts.app
     hal="beranda"
     judul="Teratai Cookies | Kue Kering, Nastar & Hampers Makassar"
-    deskripsi="Kue kering rumahan dari Makassar: nastar, kastengel, kue keju, dan hampers Lebaran, Natal, Imlek. Pesan via WhatsApp, ambil di outlet Pelita atau Hertasning."
+    deskripsi="Kue kering rumahan dari Makassar: nastar, kastengel, kue keju, dan hampers Lebaran, Natal, Imlek. Pesan via WhatsApp, ambil di outlet Teratai Pelita."
     :json-ld="\App\Support\Seo::bisnis()"
 >
     {{-- HERO --}}

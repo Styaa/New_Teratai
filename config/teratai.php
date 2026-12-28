@@ -48,19 +48,6 @@ return [
             'jam' => [],
             'geo' => null,      // TODO [perlu konfirmasi]: ['lat' => -5.xxx, 'lng' => 119.xxx]
         ],
-        [
-            'id' => 'hertasning',
-            'nama' => 'Teratai Hertasning',
-            'jalan' => 'Jl. Aroeppala No. 6',
-            'kelurahan' => 'Karunrung',
-            'kecamatan' => 'Rappocini',
-            'kota' => 'Makassar',
-            'provinsi' => 'Sulawesi Selatan',
-            'kode_pos' => '90221',
-            'whatsapp' => '',
-            'jam' => [],
-            'geo' => null,
-        ],
     ],
 
     'keluarga_usaha' => [
@@ -68,11 +55,6 @@ return [
             'nama' => 'Mie Ayam Teratai',
             'deskripsi' => 'Mie ayam dengan pangsit dan bakso, dari dapur yang sama.',
             'tautan' => '', // TODO: link Instagram / GrabFood bila ada
-        ],
-        [
-            'nama' => 'Jalangkote Lasinrang',
-            'deskripsi' => 'Jalangkote dan lumpia khas Makassar, tersedia juga versi frozen.',
-            'tautan' => '/produk?kategori=snack',
         ],
     ],
 
@@ -108,7 +90,7 @@ return [
         ],
         'lebaran' => [
             'label' => 'Lebaran',
-            'pengumuman' => 'Pre-order kue Lebaran & hampers musiman dibuka. Ambil di outlet Pelita & Hertasning.',
+            'pengumuman' => 'Pre-order kue Lebaran & hampers musiman dibuka. Ambil di outlet Teratai Pelita.',
             'banner' => [
                 'eyebrow' => 'Koleksi Lebaran',
                 'judul' => 'Toples Lebaran sudah bisa dipesan',
@@ -119,7 +101,7 @@ return [
         ],
         'natal' => [
             'label' => 'Natal',
-            'pengumuman' => 'Pre-order kue Natal & hampers musiman dibuka. Ambil di outlet Pelita & Hertasning.',
+            'pengumuman' => 'Pre-order kue Natal & hampers musiman dibuka. Ambil di outlet Teratai Pelita.',
             'banner' => [
                 'eyebrow' => 'Koleksi Natal',
                 'judul' => 'Kue dan hampers Natal sudah dibuka',
@@ -130,7 +112,7 @@ return [
         ],
         'imlek' => [
             'label' => 'Imlek',
-            'pengumuman' => 'Pre-order hampers Imlek dibuka. Ambil di outlet Pelita & Hertasning.',
+            'pengumuman' => 'Pre-order hampers Imlek dibuka. Ambil di outlet Teratai Pelita.',
             'banner' => [
                 'eyebrow' => 'Koleksi Imlek',
                 'judul' => 'Hampers Imlek untuk keluarga dan relasi',

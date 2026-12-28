@@ -4,13 +4,13 @@
         ['judul' => 'Harga khusus reseller', 'teks' => 'Daftar harga reseller dikirim langsung oleh admin setelah kamu mendaftar.'],
         ['judul' => 'Produk yang sudah dikenal', 'teks' => 'Nastar, keju coklat, mente, dan rasa lain yang paling sering dipesan.'],
         ['judul' => 'Stok untuk musim ramai', 'teks' => 'Siapkan stok Lebaran, Natal, dan Imlek lebih awal bersama kami.'],
-        ['judul' => 'Ambil di 2 outlet', 'teks' => 'Ambil pesanan di Pelita atau Hertasning, sesuai yang terdekat.'],
+        ['judul' => 'Ambil di outlet', 'teks' => 'Ambil pesanan langsung di outlet Teratai Pelita.'],
     ];
 @endphp
 <x-layouts.app
     hal="reseller"
     judul="Program Reseller Kue Kering Makassar"
-    deskripsi="Jadi reseller kue kering Teratai Cookies Makassar. Harga khusus reseller, produk terlaris, dan pengambilan di 2 outlet. Daftar lewat WhatsApp."
+    deskripsi="Jadi reseller kue kering Teratai Cookies Makassar. Harga khusus reseller, produk terlaris, dan pengambilan di outlet Pelita. Daftar lewat WhatsApp."
 >
     <x-jejak :jejak="[['nama' => 'Reseller', 'url' => route('reseller')]]" />
     <header class="wadah kepala-halaman">

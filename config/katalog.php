@@ -22,7 +22,6 @@ return [
     'kategori_lain' => [
         'Cake' => 'cake',
         'Hampers' => 'hampers',
-        'Jalangkote & Lumpia' => 'snack',
         'Selai' => 'snack',
     ],
 
@@ -77,7 +76,8 @@ return [
         'pudding coklat' => 'Puding Coklat',
     ],
 
-    'merek' => ['Jalangkote & Lumpia' => 'Jalangkote Lasinrang'],
+    // Label merek per kategori admin (kosong = tidak ada)
+    'merek' => [],
 
     'musim_dari_nama' => [
         '/natal/i' => 'natal',

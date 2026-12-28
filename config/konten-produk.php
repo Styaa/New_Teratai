@@ -126,10 +126,4 @@ return [
     'keju-gonrong-30-cm' => [
         'ringkas' => 'Cake keju besar 30 cm untuk acara.',
     ],
-    'jalangkote' => [
-        'ringkas' => 'Jalangkote khas Makassar dari Jalangkote Lasinrang.',
-    ],
-    'lumpia' => [
-        'ringkas' => 'Lumpia dari Jalangkote Lasinrang.',
-    ],
 ];

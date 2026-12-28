@@ -9,8 +9,8 @@ Website tetap bisa dipakai selama placeholder ini belum diisi, tetapi **jangan r
 |---|---|---|
 | Nomor WhatsApp utama | `.env` → `TERATAI_WHATSAPP` | Format `62812xxxxxxx`. Selama kosong, tombol WA membuka WhatsApp dan pelanggan memilih kontak sendiri. |
 | Nomor WhatsApp per outlet | `outlet.*.whatsapp` | Pesanan "ambil di outlet" dikirim ke nomor outlet tersebut. Kosong = memakai nomor utama. |
-| Jam buka Pelita & Hertasning | `outlet.*.jam` | Contoh ada di komentar `config/teratai.php`. |
-| Koordinat kedua outlet | `outlet.*.geo` | Dari Google Maps: klik kanan pin → salin angka. Dipakai untuk schema SEO lokal dan tombol "Petunjuk Arah". |
+| Jam buka outlet Pelita | `outlet.0.jam` | Contoh ada di komentar `config/teratai.php`. |
+| Koordinat outlet | `outlet.0.geo` | Dari Google Maps: klik kanan pin → salin angka. Dipakai untuk schema SEO lokal dan tombol "Petunjuk Arah". |
 | Instagram | `.env` → `TERATAI_INSTAGRAM` | Tanpa `@`. |
 | Link GrabFood / GoFood | `grabfood`, `gofood` | Kosongkan bila tidak ada. |
 | Link Mie Ayam Teratai | `keluarga_usaha.0.tautan` | Instagram atau aplikasi pesan antar. |
@@ -49,12 +49,12 @@ Klaim "tanpa pengawet", "sejak 19xx", dan "mentega Wijsman murni" sengaja **tida
 
 Data diambil dari database `u5653668_teratai`. Aturan penyaringannya ada di `config/katalog.php`.
 
-1. **Flag `tampil` sekarang menjadi satu-satunya penentu.** Baris dengan `tampil = 1` tampil, dan `tampil = 0` tidak tampil, per rasa dan per kemasan. Untuk menampilkan kemasan Toples Tabung/Kaca/Kotak, hampers musiman, atau item Jalangkote Lasinrang, ubah kolom `tampil` di admin menjadi 1. Perubahan muncul di website paling lambat 10 menit kemudian (atau langsung setelah `php artisan cache:clear`).
+1. **Flag `tampil` sekarang menjadi satu-satunya penentu.** Baris dengan `tampil = 1` tampil, dan `tampil = 0` tidak tampil, per rasa dan per kemasan. Untuk menampilkan kemasan Toples Tabung/Kaca/Kotak, atau hampers musiman, ubah kolom `tampil` di admin menjadi 1. Perubahan muncul di website paling lambat 10 menit kemudian (atau langsung setelah `php artisan cache:clear`).
 2. **Ejaan ganda** yang sudah disatukan (cek apakah memang rasa yang sama): Speculash/Spekulas/Speculas Kenari, Nastar Bulat → Nastar, Keju Coklat Bulat → Keju Coklat, Chip Mata → Coklat Chip Mata, Selai (Kotak Classic) → Selai 3 Rasa, Blubery → Blueberry. Lihat `alias_rasa`.
 3. **"Coklat Keju" dan "Keju Coklat"** di Toples Tabung adalah dua baris berbeda. "Coklat Keju" disembunyikan karena tidak ada di brief.
 4. **Toples Tabung (Rp 85.000) dan Toples Tabung Besar (Rp 85.000)**: harganya sama. Apakah ini kemasan yang sama?
 5. **Hampers**: hanya paket dengan `tampil = 1` yang muncul. Paket Natal, Imlek, dan Idul Fitri perlu diaktifkan di admin saat musimnya tiba.
-6. **Kategori "Snack"** berisi item dari kategori admin "Jalangkote & Lumpia" dan "Selai" yang bertanda `tampil = 1`. Snack bermerek titipan (Momogi, Pilus, dll.) tetap disembunyikan.
+6. **Kategori "Snack"** berisi item dari kategori admin "Selai" yang bertanda `tampil = 1`. Jalangkote & Lumpia tidak ditampilkan di website ini. Snack bermerek titipan (Momogi, Pilus, dll.) tetap disembunyikan.
 7. **Badge "Favorit"** memakai daftar dari brief. Urutan "Terlaris" memakai data penjualan, dan Kacang adalah rasa yang paling banyak terjual.
 8. Beberapa **deskripsi** di admin memakai bahasa santai ("endoss", "galau"). Website memakai teks baru di `config/konten-produk.php`. Deskripsi admin hanya dipakai bila teks baru belum ada.
 

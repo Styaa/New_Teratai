@@ -33,11 +33,11 @@ class HalamanTest extends TestCase
             ->assertSee('"lowPrice":30000', false);
     }
 
-    public function test_beranda_berisi_schema_bakery_untuk_dua_outlet(): void
+    public function test_beranda_berisi_schema_bakery_untuk_outlet_pelita(): void
     {
         $res = $this->get('/')->assertOk();
-        $this->assertSame(2, substr_count($res->getContent(), '"@type":"Bakery"'));
-        $res->assertSee('Jl. Pelita Raya No. 28')->assertSee('Jl. Aroeppala No. 6');
+        $this->assertSame(1, substr_count($res->getContent(), '"@type":"Bakery"'));
+        $res->assertSee('Jl. Pelita Raya No. 28');
     }
 
     public function test_katalog_bisa_difilter_tanpa_reload(): void
@@ -62,5 +62,14 @@ class HalamanTest extends TestCase
     {
         $this->get('/faq')->assertSee('<span class="tanda">[perlu konfirmasi', false)->assertDontSee('Bersertifikat halal');
         $this->get('/')->assertSee('[contoh]');
+    }
+
+    /** @dataProvider halaman */
+    public function test_tidak_ada_jalangkote_lumpia_atau_hertasning(string $url): void
+    {
+        $html = $this->get($url)->getContent();
+        foreach (['jalangkote', 'lumpia', 'lasinrang', 'hertasning', 'aroeppala'] as $kata) {
+            $this->assertStringNotContainsStringIgnoringCase($kata, $html, "\"$kata\" masih muncul di $url");
+        }
     }
 }
