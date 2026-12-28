@@ -72,4 +72,17 @@ class HalamanTest extends TestCase
             $this->assertStringNotContainsStringIgnoringCase($kata, $html, "\"$kata\" masih muncul di $url");
         }
     }
+
+    public function test_jam_buka_tampil_dan_salah_format_tidak_error(): void
+    {
+        $this->get('/outlet')->assertOk()->assertSee('Senin–Sabtu')->assertSee('08:00–21:00', false);
+
+        // Ditulis tanpa kurung luar (satu jadwal) → tetap tampil, bukan error 500
+        $o = config('teratai.outlet');
+        $o[0]['jam'] = ['hari' => 'Setiap hari', 'buka' => '09:00', 'tutup' => '20:00'];
+        config(['teratai.outlet' => $o]);
+        (new \App\Providers\KatalogServiceProvider($this->app))->boot();
+        $this->get('/outlet')->assertOk()->assertSee('Setiap hari');
+        $this->get('/')->assertOk();
+    }
 }

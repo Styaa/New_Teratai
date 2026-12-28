@@ -42,8 +42,12 @@ return [
             'provinsi' => 'Sulawesi Selatan',
             'kode_pos' => '90231',
             'whatsapp' => '6282228506262',   // TODO: nomor WA outlet (62xxx)
-            'jam' => ['hari' => 'Senin–Sabtu', 'buka' => '08:00', 'tutup' => '21:00',
-             'schema_hari' => ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']],
+            // Jam buka: DAFTAR jadwal, satu baris per kelompok hari. Contoh hari Minggu berbeda:
+            // ['hari' => 'Minggu', 'buka' => '10:00', 'tutup' => '20:00', 'schema_hari' => ['Sunday']],
+            'jam' => [
+                ['hari' => 'Senin–Sabtu', 'buka' => '08:00', 'tutup' => '21:00',
+                    'schema_hari' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']],
+            ],
             'geo' => null,      // TODO [perlu konfirmasi]: ['lat' => -5.xxx, 'lng' => 119.xxx]
         ],
     ],
