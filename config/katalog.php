@@ -49,14 +49,8 @@ return [
         'coklat koko crunch' => 'Coklat Koko Krunch',
     ],
 
-    // Rasa kue kering yang selalu tampil (dari brief), walau `tampil = 0` di admin.
-    // Rasa lain tampil hanya bila minimal satu kemasannya `tampil = 1`.
-    'rasa_wajib_tampil' => [
-        'Nastar', 'Nastar Daun', 'Kastengel', 'Keju', 'Keju Coklat', 'Coklat Chip', 'Coklat Mente',
-        'Coklat Cornflake', 'Mente', 'Mente Keju', 'Belinjo', 'Belinjo Keju', 'Kacang', 'Kacang Coklat',
-        'Bangket Kacang', 'Bangket Mente', 'Salju', 'Sagu', 'Blueberry Keju', 'Stick Coklat', 'Kopi',
-        'Selai 3 Rasa', 'Tosca', 'Toples 3 Rasa',
-    ],
+    // Produk yang tampil di website ditentukan HANYA oleh kolom `tampil` di admin:
+    // tampil = 1 → tampil, tampil = 0 → tidak tampil (per baris, jadi per rasa + kemasan).
 
     // Badge "Favorit" (dari brief). Urutan "Terlaris" tetap dari data penjualan.
     'favorit' => [
@@ -83,12 +77,7 @@ return [
         'pudding coklat' => 'Puding Coklat',
     ],
 
-    // Snack dari kemasan ini selalu tampil (Jalangkote Lasinrang). Cake lain hanya bila `tampil = 1`.
-    'snack_selalu_tampil' => ['Jalangkote & Lumpia'],
     'merek' => ['Jalangkote & Lumpia' => 'Jalangkote Lasinrang'],
-
-    // Hampers tampil bila harga ≥ batas ini (yang lebih murah adalah kemasan/isi, bukan paket).
-    'hampers_harga_minimum' => 95000,
 
     'musim_dari_nama' => [
         '/natal/i' => 'natal',

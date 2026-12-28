@@ -63,7 +63,8 @@ final class PembangunKatalog
         $kemasanUrut = array_flip($this->aturan['kemasan_kue_kering']);
         $grup = [];
         foreach ($baris as $b) {
-            if (! isset($kemasanUrut[$b['kemasan']]) || $this->tersembunyi($b['nama']) || ! ($b['harga'] > 0)) {
+            // Hanya baris dengan `tampil = 1` di admin yang masuk website (aturan tunggal, tanpa pengecualian).
+            if (! isset($kemasanUrut[$b['kemasan']]) || ! $b['tampil'] || $this->tersembunyi($b['nama']) || ! ($b['harga'] > 0)) {
                 continue;
             }
             [$rasa, $kemasan] = $this->pecahRasaKemasan($b);
@@ -97,7 +98,7 @@ final class PembangunKatalog
                 'varian' => array_values($varian), 'ringkas' => $ringkas, 'deskripsi' => $deskripsi, 'komposisi' => $komposisi,
                 'alergen' => self::deteksiAlergen("$rasa ".($komposisi ?? '')),
                 'best' => in_array($rasa, $this->aturan['favorit'], true),
-                'tampil' => in_array($rasa, $this->aturan['rasa_wajib_tampil'], true) || collect($semua)->contains(fn ($b) => (bool) $b['tampil']),
+                'tampil' => true,
                 'terjual' => array_sum(array_map(fn ($b) => (int) ($b['terjual'] ?? 0), $semua)),
                 'foto' => $this->foto($rasa, array_merge(...array_map(fn ($b) => $this->pathFoto($b), $semua)), 'kue-kering'),
                 'musim' => $this->musim($rasa, 'kue-kering'),
@@ -115,15 +116,11 @@ final class PembangunKatalog
         $slugDipakai = [];
         foreach ($baris as $b) {
             $kategori = $this->aturan['kategori_lain'][$b['kemasan']] ?? null;
-            if (! $kategori || $this->tersembunyi($b['nama']) || ! ($b['harga'] > 0)) {
+            if (! $kategori || ! $b['tampil'] || $this->tersembunyi($b['nama']) || ! ($b['harga'] > 0)) {
                 continue;
             }
             $namaDb = preg_replace('/\s+/', ' ', trim($b['nama']));
-            $tampil = match (true) {
-                $kategori === 'hampers' => $b['harga'] >= $this->aturan['hampers_harga_minimum'],
-                in_array($b['kemasan'], $this->aturan['snack_selalu_tampil'], true) => true,
-                default => (bool) $b['tampil'],
-            };
+            $tampil = true; // baris dengan tampil = 0 sudah dilewati di atas
 
             $g = collect($this->aturan['gabung_cake'])->first(fn ($g) => preg_match($g['pola'], $namaDb, $m));
             if ($g) {

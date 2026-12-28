@@ -30,8 +30,9 @@ class PembangunKatalogTest extends TestCase
         $nastar = $this->cari('nastar');
         $kemasan = array_column($nastar->varian, 'harga', 'nama');
         $this->assertSame(30000, $kemasan['Mika']);
-        $this->assertSame(55000, $kemasan['Toples Tabung Kecil']);
         $this->assertSame(90000, $kemasan['Toples Bulat']);
+        $this->assertSame(100000, $kemasan['Toples Segi 8'], 'Nastar Bulat (Segi 8) disatukan ke Nastar');
+        $this->assertArrayNotHasKey('Toples Tabung Kecil', $kemasan, 'kemasan dengan tampil = 0 tidak ikut');
         $this->assertTrue($nastar->best);
         $this->assertSame('mulai Rp 30.000', $nastar->labelHarga());
     }
@@ -92,5 +93,20 @@ class PembangunKatalogTest extends TestCase
 
         $tanpaBase = (new PembangunKatalog(config('katalog'), []))->bangun($baris)[0];
         $this->assertNull($tanpaBase->foto[0]['src'], 'tanpa KATALOG_FOTO_BASE tetap placeholder');
+    }
+
+    public function test_hanya_baris_tampil_1_yang_masuk_website(): void
+    {
+        $baris = (new SumberJson(database_path('data/katalog-db.json')))->baris();
+        $idTampil = array_column(array_filter($baris, fn ($b) => (bool) $b['tampil']), 'id');
+        $idTersembunyi = array_column(array_filter($baris, fn ($b) => ! $b['tampil']), 'id');
+
+        foreach ($this->katalog() as $p) {
+            $this->assertTrue($p->tampil);
+            foreach ($p->varian as $v) {
+                $this->assertContains($v['kue_id'], $idTampil, "{$p->nama} ({$v['nama']}) berasal dari baris tampil = 1");
+                $this->assertNotContains($v['kue_id'], $idTersembunyi);
+            }
+        }
     }
 }

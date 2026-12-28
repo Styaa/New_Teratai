@@ -49,12 +49,12 @@ Klaim "tanpa pengawet", "sejak 19xx", dan "mentega Wijsman murni" sengaja **tida
 
 Data diambil dari database `u5653668_teratai`. Aturan penyaringannya ada di `config/katalog.php`.
 
-1. **Flag `tampil`**: banyak kemasan Toples Tabung, Kaca, dan Kotak masih `tampil = 0` di admin. Website tetap menampilkan semua kemasan dari rasa yang tercantum di brief (`rasa_wajib_tampil`). Pilih salah satu: rapikan flag `tampil` di admin, atau ubah daftar ini.
+1. **Flag `tampil` sekarang menjadi satu-satunya penentu.** Baris dengan `tampil = 1` tampil, dan `tampil = 0` tidak tampil, per rasa dan per kemasan. Untuk menampilkan kemasan Toples Tabung/Kaca/Kotak, hampers musiman, atau item Jalangkote Lasinrang, ubah kolom `tampil` di admin menjadi 1. Perubahan muncul di website paling lambat 10 menit kemudian (atau langsung setelah `php artisan cache:clear`).
 2. **Ejaan ganda** yang sudah disatukan (cek apakah memang rasa yang sama): Speculash/Spekulas/Speculas Kenari, Nastar Bulat → Nastar, Keju Coklat Bulat → Keju Coklat, Chip Mata → Coklat Chip Mata, Selai (Kotak Classic) → Selai 3 Rasa, Blubery → Blueberry. Lihat `alias_rasa`.
 3. **"Coklat Keju" dan "Keju Coklat"** di Toples Tabung adalah dua baris berbeda. "Coklat Keju" disembunyikan karena tidak ada di brief.
 4. **Toples Tabung (Rp 85.000) dan Toples Tabung Besar (Rp 85.000)**: harganya sama. Apakah ini kemasan yang sama?
-5. **Hampers**: semua paket ≥ Rp 95.000 yang belum dihapus akan tampil, termasuk paket Natal, Imlek, dan Idul Fitri. Hapus (soft delete) paket yang sudah tidak dijual.
-6. **Kategori "Snack"** di website berisi Jalangkote Lasinrang (jalangkote, lumpia, risol, dll.) dan Selai Nastar. Snack bermerek titipan (Momogi, Pilus, dll.) disembunyikan.
+5. **Hampers**: hanya paket dengan `tampil = 1` yang muncul. Paket Natal, Imlek, dan Idul Fitri perlu diaktifkan di admin saat musimnya tiba.
+6. **Kategori "Snack"** berisi item dari kategori admin "Jalangkote & Lumpia" dan "Selai" yang bertanda `tampil = 1`. Snack bermerek titipan (Momogi, Pilus, dll.) tetap disembunyikan.
 7. **Badge "Favorit"** memakai daftar dari brief. Urutan "Terlaris" memakai data penjualan, dan Kacang adalah rasa yang paling banyak terjual.
 8. Beberapa **deskripsi** di admin memakai bahasa santai ("endoss", "galau"). Website memakai teks baru di `config/konten-produk.php`. Deskripsi admin hanya dipakai bila teks baru belum ada.
 
