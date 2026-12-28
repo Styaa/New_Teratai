@@ -84,8 +84,11 @@ return [
     'katalog' => [
         'sumber' => env('KATALOG_SUMBER', 'json'),
         'cache_detik' => (int) env('KATALOG_CACHE_DETIK', 600),
-        // Alamat folder foto produk di server admin. File: {foto_base}/{id}.{ext} (tabel `gambar`).
+        // Alamat folder foto produk. Alamat foto = {foto_base}/{foto_pola}.
         'foto_base' => rtrim((string) env('KATALOG_FOTO_BASE', ''), '/'),
+        // Pola nama file dari tabel `gambar`: {id}, {ext}, {kue_id}.
+        // Contoh: "{id}.{ext}" → 43.png, "{kue_id}/{id}.{ext}" → 15/43.png (folder per produk).
+        'foto_pola' => env('KATALOG_FOTO_POLA', '{id}.{ext}'),
     ],
 
     'musim_daftar' => [

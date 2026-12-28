@@ -18,6 +18,7 @@ final class PembangunKatalog
         private readonly array $aturan,
         private readonly array $konten = [],
         private readonly string $fotoBase = '',
+        private readonly string $fotoPola = '{id}.{ext}',
     ) {}
 
     /**
@@ -97,7 +98,7 @@ final class PembangunKatalog
                 'best' => in_array($rasa, $this->aturan['favorit'], true),
                 'tampil' => in_array($rasa, $this->aturan['rasa_wajib_tampil'], true) || collect($semua)->contains(fn ($b) => (bool) $b['tampil']),
                 'terjual' => array_sum(array_map(fn ($b) => (int) ($b['terjual'] ?? 0), $semua)),
-                'foto' => $this->foto($rasa, array_merge(...array_map(fn ($b) => $b['gambar'] ?? [], $semua)), 'kue-kering'),
+                'foto' => $this->foto($rasa, array_merge(...array_map(fn ($b) => $this->pathFoto($b), $semua)), 'kue-kering'),
                 'musim' => $this->musim($rasa, 'kue-kering'),
             ];
         }
@@ -145,7 +146,7 @@ final class PembangunKatalog
                     'varian' => [$v], 'ringkas' => $ringkas, 'deskripsi' => $deskripsi, 'komposisi' => $komposisi,
                     'alergen' => self::deteksiAlergen($g['nama'].' '.($komposisi ?? '')), 'best' => (bool) $b['best'],
                     'tampil' => $tampil, 'terjual' => (int) ($b['terjual'] ?? 0),
-                    'foto' => $this->foto($g['nama'], $b['gambar'] ?? [], $kategori), 'musim' => [],
+                    'foto' => $this->foto($g['nama'], $this->pathFoto($b), $kategori), 'musim' => [],
                 ];
 
                 continue;
@@ -171,7 +172,7 @@ final class PembangunKatalog
                 'label_varian' => ! empty($b['varian']) ? 'Rasa' : 'Pilihan', 'varian' => $varian,
                 'ringkas' => $ringkas, 'deskripsi' => $deskripsi, 'komposisi' => $komposisi,
                 'alergen' => self::deteksiAlergen("$nama ".($komposisi ?? '')), 'best' => false, 'tampil' => $tampil,
-                'terjual' => (int) ($b['terjual'] ?? 0), 'foto' => $this->foto($nama, $b['gambar'] ?? [], $kategori),
+                'terjual' => (int) ($b['terjual'] ?? 0), 'foto' => $this->foto($nama, $this->pathFoto($b), $kategori),
                 'musim' => $this->musim($nama, $kategori), 'merek' => $this->aturan['merek'][$b['kemasan']] ?? null,
             ];
         }
@@ -200,6 +201,22 @@ final class PembangunKatalog
         $ringkas = $k['ringkas'] ?? Str::limit(preg_split('/(?<=\.)\s/', $deskripsi)[0] ?? '', 120, '…');
 
         return [$ringkas, $deskripsi];
+    }
+
+    /**
+     * Path foto sebuah baris kue menurut pola KATALOG_FOTO_POLA.
+     * Tabel `gambar` menyimpan "{id}.{ext}"; pola bisa memakai {id}, {ext}, dan {kue_id},
+     * mis. "{kue_id}/{id}.{ext}" untuk folder per produk.
+     *
+     * @return list<string>
+     */
+    private function pathFoto(array $b): array
+    {
+        return array_map(function (string $file) use ($b) {
+            [$id, $ext] = array_pad(explode('.', $file, 2), 2, '');
+
+            return strtr($this->fotoPola, ['{id}' => $id, '{ext}' => $ext, '{kue_id}' => (string) $b['id']]);
+        }, $b['gambar'] ?? []);
     }
 
     private function foto(string $nama, array $files, string $kategori): array

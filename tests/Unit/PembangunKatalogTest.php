@@ -71,4 +71,21 @@ class PembangunKatalogTest extends TestCase
     {
         $this->assertStringNotContainsStringIgnoringCase('reseller', file_get_contents(database_path('data/katalog-db.json')));
     }
+
+    public function test_pola_foto_bisa_folder_per_produk(): void
+    {
+        $baris = [[
+            'id' => 15, 'nama' => 'Belinjo Keju', 'kemasan' => 'Mika', 'harga' => 30000, 'deskripsi' => null,
+            'komposisi' => 'Tepung', 'best' => 0, 'tampil' => 1, 'gambar' => ['43.png', '44.png'], 'varian' => null, 'terjual' => 1,
+        ]];
+        $polos = (new PembangunKatalog(config('katalog'), [], 'https://contoh.test/image/products'))->bangun($baris)[0];
+        $this->assertSame('https://contoh.test/image/products/43.png', $polos->foto[0]['src']);
+
+        $folder = (new PembangunKatalog(config('katalog'), [], 'https://contoh.test/image/products', '{kue_id}/{id}.{ext}'))->bangun($baris)[0];
+        $this->assertSame('https://contoh.test/image/products/15/43.png', $folder->foto[0]['src']);
+        $this->assertSame('https://contoh.test/image/products/15/44.png', $folder->foto[1]['src']);
+
+        $tanpaBase = (new PembangunKatalog(config('katalog'), []))->bangun($baris)[0];
+        $this->assertNull($tanpaBase->foto[0]['src'], 'tanpa KATALOG_FOTO_BASE tetap placeholder');
+    }
 }
