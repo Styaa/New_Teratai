@@ -31,7 +31,7 @@
                 <div class="detail__thumbs" role="group" aria-label="Pilih foto">
                     @foreach ($p->foto as $i => $f)
                         <button type="button" class="detail__thumb" aria-pressed="{{ $i === 0 ? 'true' : 'false' }}" aria-label="Foto {{ $i + 1 }}: {{ $f['label'] }}" data-thumb="{{ $i }}">
-                            <x-foto :foto="$f" :jenis="$i === 0 ? $p->jenisFoto() : 'kue'" rasio="1 / 1" :label="false" sizes="100px" />
+                            <x-foto :foto="[...$f, 'src' => $f['src_kecil'] ?? $f['src']]" :jenis="$i === 0 ? $p->jenisFoto() : 'kue'" rasio="1 / 1" :label="false" sizes="100px" />
                         </button>
                     @endforeach
                 </div>

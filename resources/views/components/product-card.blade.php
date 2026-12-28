@@ -4,7 +4,7 @@
          data-nama="{{ mb_strtolower($p->nama.' '.implode(' ', array_column($p->varian, 'nama')).' '.($p->merek ?? '')) }}"
          data-harga="{{ $p->hargaMulai() ?? 0 }}" data-peringkat="{{ $p->peringkat }}" data-best="{{ $p->best ? 1 : 0 }}">
     <div class="kartu__foto">
-        <x-foto :foto="$p->foto[0]" :jenis="$p->jenisFoto()" rasio="4 / 5" :eager="$eager" sizes="(min-width: 768px) 360px, 50vw" />
+        <x-foto :foto="[...$p->foto[0], 'src' => $p->foto[0]['src_kecil'] ?? $p->foto[0]['src']]" :jenis="$p->jenisFoto()" rasio="4 / 5" :eager="$eager" sizes="(min-width: 768px) 360px, 50vw" />
     </div>
     <div class="kartu__isi">
         <{{ $tingkat }} class="kartu__nama"><a href="{{ $p->url() }}" class="kartu__tautan">{{ $p->nama }}</a></{{ $tingkat }}>

@@ -19,6 +19,7 @@ final class PembangunKatalog
         private readonly array $konten = [],
         private readonly string $fotoBase = '',
         private readonly string $fotoPola = '{id}.{ext}',
+        private readonly string $fotoPolaKecil = '',
     ) {}
 
     /**
@@ -204,18 +205,20 @@ final class PembangunKatalog
     }
 
     /**
-     * Path foto sebuah baris kue menurut pola KATALOG_FOTO_POLA.
+     * Path foto sebuah baris kue menurut pola KATALOG_FOTO_POLA (besar) dan KATALOG_FOTO_POLA_KECIL (kecil).
      * Tabel `gambar` menyimpan "{id}.{ext}"; pola bisa memakai {id}, {ext}, dan {kue_id},
-     * mis. "{kue_id}/{id}.{ext}" untuk folder per produk.
+     * mis. "{kue_id}/normal/{id}.{ext}" untuk folder per produk.
      *
-     * @return list<string>
+     * @return list<array{0:string, 1:string}> [besar, kecil]
      */
     private function pathFoto(array $b): array
     {
         return array_map(function (string $file) use ($b) {
             [$id, $ext] = array_pad(explode('.', $file, 2), 2, '');
+            $ganti = ['{id}' => $id, '{ext}' => $ext, '{kue_id}' => (string) $b['id']];
+            $besar = strtr($this->fotoPola, $ganti);
 
-            return strtr($this->fotoPola, ['{id}' => $id, '{ext}' => $ext, '{kue_id}' => (string) $b['id']]);
+            return [$besar, $this->fotoPolaKecil !== '' ? strtr($this->fotoPolaKecil, $ganti) : $besar];
         }, $b['gambar'] ?? []);
     }
 
@@ -231,7 +234,8 @@ final class PembangunKatalog
         for ($i = 0; $i < $n; $i++) {
             $l = $label[$i % 3];
             $foto[] = [
-                'src' => $this->fotoBase && isset($files[$i]) ? "{$this->fotoBase}/{$files[$i]}" : null,
+                'src' => $this->fotoBase && isset($files[$i]) ? "{$this->fotoBase}/{$files[$i][0]}" : null,
+                'src_kecil' => $this->fotoBase && isset($files[$i]) ? "{$this->fotoBase}/{$files[$i][1]}" : null,
                 'alt' => "$nama Teratai Cookies, ".mb_strtolower($l),
                 'label' => $l,
             ];

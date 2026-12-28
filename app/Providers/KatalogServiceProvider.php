@@ -24,6 +24,7 @@ class KatalogServiceProvider extends ServiceProvider
             config('konten-produk', []),
             config('teratai.katalog.foto_base', ''),
             config('teratai.katalog.foto_pola', '{id}.{ext}'),
+            config('teratai.katalog.foto_pola_kecil', ''),
         ));
 
         $this->app->singleton(Katalog::class, fn ($app) => new Katalog(

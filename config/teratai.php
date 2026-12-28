@@ -87,8 +87,11 @@ return [
         // Alamat folder foto produk. Alamat foto = {foto_base}/{foto_pola}.
         'foto_base' => rtrim((string) env('KATALOG_FOTO_BASE', ''), '/'),
         // Pola nama file dari tabel `gambar`: {id}, {ext}, {kue_id}.
-        // Contoh: "{id}.{ext}" → 43.png, "{kue_id}/{id}.{ext}" → 15/43.png (folder per produk).
+        // Contoh: "{id}.{ext}" → 43.png, "{kue_id}/normal/{id}.{ext}" → 10/normal/112.png (server Teratai).
         'foto_pola' => env('KATALOG_FOTO_POLA', '{id}.{ext}'),
+        // Pola foto kecil untuk kartu produk & thumbnail (lebih ringan). Kosong = pakai foto besar.
+        // Contoh server Teratai: "{kue_id}/small/{id}.{ext}"
+        'foto_pola_kecil' => env('KATALOG_FOTO_POLA_KECIL', ''),
     ],
 
     'musim_daftar' => [

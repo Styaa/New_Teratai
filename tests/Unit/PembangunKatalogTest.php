@@ -85,6 +85,11 @@ class PembangunKatalogTest extends TestCase
         $this->assertSame('https://contoh.test/image/products/15/43.png', $folder->foto[0]['src']);
         $this->assertSame('https://contoh.test/image/products/15/44.png', $folder->foto[1]['src']);
 
+        $teratai = (new PembangunKatalog(config('katalog'), [], 'https://contoh.test/image/products', '{kue_id}/normal/{id}.{ext}', '{kue_id}/small/{id}.{ext}'))->bangun($baris)[0];
+        $this->assertSame('https://contoh.test/image/products/15/normal/43.png', $teratai->foto[0]['src']);
+        $this->assertSame('https://contoh.test/image/products/15/small/43.png', $teratai->foto[0]['src_kecil']);
+        $this->assertSame($polos->foto[0]['src'], $polos->foto[0]['src_kecil'], 'tanpa pola kecil memakai foto besar');
+
         $tanpaBase = (new PembangunKatalog(config('katalog'), []))->bangun($baris)[0];
         $this->assertNull($tanpaBase->foto[0]['src'], 'tanpa KATALOG_FOTO_BASE tetap placeholder');
     }
