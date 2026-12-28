@@ -12,6 +12,12 @@ BRANCH="${BRANCH:-teratai_baru}"
 cd "${FOLDER:-$(dirname "$0")/..}"
 echo "==> Folder: $(pwd)"
 
+# Perubahan izin file (mis. karena chmod -R 775 storage) bukan perubahan isi: abaikan.
+if [ "$(git config --get core.fileMode || echo true)" != "false" ]; then
+    git config core.fileMode false
+    echo "==> Git diatur untuk mengabaikan perubahan izin file (core.fileMode=false)"
+fi
+
 # File yang dilacak Git dan diubah langsung di server akan menghalangi git pull.
 if ! git diff --quiet || ! git diff --cached --quiet; then
     echo "GAGAL: ada file yang diubah langsung di server:"
