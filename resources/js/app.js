@@ -1,6 +1,7 @@
 import { initDetail } from './modul/detail';
 import { initFab } from './modul/fab';
 import { initFormWa } from './modul/form-wa';
+import { initFoto } from './modul/foto';
 import { initHeader } from './modul/header';
 import { initKatalog } from './modul/katalog';
 import { initKeranjang } from './modul/keranjang';
@@ -15,5 +16,6 @@ initMusim();
 initRak();
 initKatalog();
 initDetail();
+initFoto();
 initFormWa();
 initMotion();
