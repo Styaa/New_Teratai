@@ -42,10 +42,8 @@ return [
             'provinsi' => 'Sulawesi Selatan',
             'kode_pos' => '90231',
             'whatsapp' => '6282228506262',   // TODO: nomor WA outlet (62xxx)
-            // TODO: jam buka, contoh:
-            ['hari' => 'Senin–Sabtu', 'buka' => '08:00', 'tutup' => '21:00',
+            'jam' => ['hari' => 'Senin–Sabtu', 'buka' => '08:00', 'tutup' => '21:00',
              'schema_hari' => ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']],
-            'jam' => [],
             'geo' => null,      // TODO [perlu konfirmasi]: ['lat' => -5.xxx, 'lng' => 119.xxx]
         ],
     ],
