@@ -18,9 +18,9 @@ return [
 
     // Nomor WhatsApp pemesanan utama, format 62xxxxxxxxxx. TODO: isi.
     // Selama kosong, tombol WhatsApp membuka WhatsApp dengan pesan terisi dan pelanggan memilih kontak sendiri.
-    'whatsapp' => env('TERATAI_WHATSAPP', ''),
+    'whatsapp' => env('TERATAI_WHATSAPP', '6282228506262'), // TODO: nomor WA utama (62xxx)
 
-    'instagram' => env('TERATAI_INSTAGRAM', ''),   // TODO: username tanpa @
+    'instagram' => env('TERATAI_INSTAGRAM', 'terataicookies'),   // TODO: username tanpa @
     'grabfood' => '',                               // TODO: link bila ada
     'gofood' => '',                                 // TODO: link bila ada
     'tahun_berdiri' => '',                          // TODO [perlu konfirmasi]
@@ -41,10 +41,10 @@ return [
             'kota' => 'Makassar',
             'provinsi' => 'Sulawesi Selatan',
             'kode_pos' => '90231',
-            'whatsapp' => '',   // TODO: nomor WA outlet (62xxx)
+            'whatsapp' => '6282228506262',   // TODO: nomor WA outlet (62xxx)
             // TODO: jam buka, contoh:
-            // ['hari' => 'Senin–Sabtu', 'buka' => '08:00', 'tutup' => '21:00',
-            //  'schema_hari' => ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']],
+            ['hari' => 'Senin–Sabtu', 'buka' => '08:00', 'tutup' => '21:00',
+             'schema_hari' => ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']],
             'jam' => [],
             'geo' => null,      // TODO [perlu konfirmasi]: ['lat' => -5.xxx, 'lng' => 119.xxx]
         ],
