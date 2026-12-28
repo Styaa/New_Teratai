@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
-# Deploy website Teratai di server: ambil kode terbaru dari teratai_baru, pasang library, bersihkan cache.
-# Dijalankan otomatis oleh scripts/kirim.ps1 lewat SSH, atau manual di server:
+# Deploy website Teratai di server: ambil kode terbaru dari teratai_baru, pasang library,
+# build CSS/JS (bila Node.js >= 20 ada), bersihkan cache, lalu cek website.
+# Jalankan di server:
 #     bash /var/www/terataicookies.com/scripts/deploy-server.sh
 # Pemakaian pertama (script belum ada di server):
 #     cd /var/www/terataicookies.com && git pull origin teratai_baru && bash scripts/deploy-server.sh
 set -euo pipefail
 
 BRANCH="${BRANCH:-teratai_baru}"
-# FOLDER diisi oleh kirim.ps1; bila dijalankan manual, pakai folder induk script ini.
+# Folder proyek = folder induk script ini (bisa ditimpa dengan variabel FOLDER).
 cd "${FOLDER:-$(dirname "$0")/..}"
 echo "==> Folder: $(pwd)"
 
@@ -25,6 +26,16 @@ git pull --ff-only origin "$BRANCH"
 
 echo "==> composer install"
 COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader --no-interaction --no-progress
+
+# CSS/JS (public/build) tidak ada di Git: build di server bila Node.js >= 20 tersedia.
+if command -v node >/dev/null 2>&1 && [ "$(node -p 'process.versions.node.split(".")[0]')" -ge 20 ]; then
+    echo "==> Build CSS/JS (npm ci && npm run build)"
+    npm ci --no-audit --no-fund --loglevel=error
+    npm run build
+else
+    echo "==> Node.js >= 20 tidak ada di server: CSS/JS tidak di-build di sini."
+    echo "    Bila ada perubahan tampilan, jalankan npm run build di komputer lalu unggah folder public/build."
+fi
 
 echo "==> Membersihkan & membuat ulang cache"
 php artisan optimize:clear

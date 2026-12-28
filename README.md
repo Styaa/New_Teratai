@@ -86,7 +86,7 @@ Server tidak disentuh. Kalau ada yang gagal (file belum di-commit atau conflict 
 
 ### Memperbarui server
 
-Pull dilakukan sendiri di server. Cara lengkap dengan satu perintah (git pull, composer install, cache, reload PHP-FPM, cek HTTP 200):
+Pull dilakukan sendiri di server. Cara lengkap dengan satu perintah (git pull, composer install, build CSS/JS bila Node.js ≥ 20 ada di server, cache, reload PHP-FPM, cek HTTP 200):
 
 ```bash
 bash /var/www/terataicookies.com/scripts/deploy-server.sh
@@ -101,7 +101,7 @@ composer install --no-dev --optimize-autoloader
 php artisan optimize:clear && php artisan config:cache && php artisan route:cache && php artisan view:cache && php artisan cache:clear
 ```
 
-CSS/JS (`public/build`) tidak ada di Git: jalankan `npm run build` di server, atau di komputer lalu unggah folder `public/build` dengan `scp`.
+CSS/JS (`public/build`) tidak ada di Git. `deploy-server.sh` mem-build-nya otomatis bila server punya Node.js ≥ 20; kalau tidak, jalankan `npm run build` di komputer lalu unggah folder `public/build` dengan `scp`.
 
 ## Data produk
 
